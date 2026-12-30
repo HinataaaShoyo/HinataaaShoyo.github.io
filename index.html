@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Shoyo 的像素农场，收藏我的作品和日记。">
+<title>Shoyo's Farm · HinataaaShoyo</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="farm.js"></script>
+</head>
+<body>
+<main>
+  <picture>
+    <source media="(max-aspect-ratio: 4/5)" srcset="mobile.png">
+    <img class="land" alt="" src="farm.png" fetchpriority="high">
+  </picture>
+  <header>
+    <div class="panel clock"><i data-art="sun"></i><time></time></div>
+    <div class="controls">
+      <button id="sound" aria-label="音效" aria-pressed="false" title="开启音效"><i data-art="mute"></i></button>
+      <button id="full" aria-label="全屏" title="全屏"><i data-art="full"></i></button>
+    </div>
+  </header>
+  <section class="menu">
+    <h1><img src="sign.png" alt="Shoyo's Farm" fetchpriority="high"></h1>
+    <nav aria-label="农场菜单">
+      <button data-page="about"><i data-art="hat"></i>关于我</button>
+      <button data-page="projects"><i data-art="box"></i>作品集</button>
+      <button data-page="journal"><i data-art="book"></i>日记本</button>
+      <button data-page="contact"><i data-art="mail"></i>联系我</button>
+    </nav>
+  </section>
+  <button id="farmer" data-page="about" aria-label="认识农场主 Shoyo" title="认识农场主 Shoyo">
+    <span><i data-art="heart"></i></span><i data-art="farmer"></i>
+  </button>
+</main>
+<dialog aria-labelledby="heading" class="panel">
+  <form method="dialog"><button title="关闭" aria-label="关闭">×</button></form>
+  <h2 id="heading"></h2>
+  <article id="about">
+    <h3>你好，我是 Shoyo！</h3>
+    <p>我住在杭州，在 GitHub 上叫 HinataaaShoyo，昵称是 princess Sushiro。</p>
+    <p>我把个人主页做成了一座像素农场。宝箱里装着我的作品，日记本里记录着这片小天地的变化。</p>
+    <a href="https://github.com/HinataaaShoyo" target="_blank" rel="noopener">去我的 GitHub 逛逛 ↗</a>
+  </article>
+  <article id="projects">
+    <h3>Shoyo's Farm</h3>
+    <p>你正在探索的这座农场是我的个人网站。我用 HTML、CSS 和 JavaScript 把木牌、菜单和小农夫放进了这幅像素风景里。</p>
+    <p>试试点击草地，或用方向键带农夫散步。</p>
+    <a href="https://github.com/HinataaaShoyo/HinataaaShoyo.github.io" target="_blank" rel="noopener">查看网站仓库 ↗</a>
+  </article>
+  <article id="journal">
+    <h3>第一篇　农场开张了</h3>
+    <p>给主页挑风景时，我想要一条能走到湖边的小路。于是有了这座农场，左边种菜，右边住人，中间留给小农夫散步。</p>
+    <p>最喜欢的小细节是木牌上刚冒头的两片叶子。希望下次回来，这里又长出了新东西。</p>
+  </article>
+  <article id="contact">
+    <h3>给农场主留个言</h3>
+    <p>发现了网站里的小问题，或者想给农场添点什么？欢迎在 GitHub 上开一个公开的 Issue。</p>
+    <a href="https://github.com/HinataaaShoyo/HinataaaShoyo.github.io/issues/new" target="_blank" rel="noopener">在 GitHub 留言 ↗</a>
+    <a href="https://github.com/HinataaaShoyo" target="_blank" rel="noopener">@HinataaaShoyo ↗</a>
+  </article>
+</dialog>
+</body>
+</html>

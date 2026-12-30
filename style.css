@@ -1,0 +1,78 @@
+@font-face{font-family:Pixel;src:url(en.woff2)}
+@font-face{font-family:Pixel;src:url(sc.woff2);unicode-range:U+3000-9FFF,U+FF00-FFEF,U+2000-206F,U+2190-21FF}
+*{box-sizing:border-box}
+body,h1{margin:0}
+body{background:#30baff;color:#50240f;font:24px Pixel,sans-serif}
+main{position:relative;height:100vh;height:100dvh;overflow:hidden;isolation:isolate}
+.land{inset:0;position:absolute;width:100%;height:100%;z-index:-1;pointer-events:none}
+header,.controls,nav,button,.clock,h2{display:flex;align-items:center}
+header{justify-content:space-between;padding:clamp(14px,2vw,34px);align-items:flex-start}
+.controls{gap:14px}
+button,.panel{--rim:#582710;background:linear-gradient(#ffe9a5,#ffcc70);color:inherit;font:inherit;border:3px solid var(--rim);border-radius:7px;box-shadow:inset 0 0 0 3px #db792e,inset 0 0 0 5px #ffb649,inset 0 7px #fff1b5,inset 0 -8px #ee9c43,0 3px var(--rim),0 6px #58311955}
+button{cursor:pointer;justify-content:center;transition:translate .12s,filter .12s;padding:0}
+button:hover,button:focus-visible{filter:brightness(1.12);translate:0 -3px}
+button:active{translate:0 2px}
+button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:4px}
+.controls button,form button{width:50px;height:50px}
+.clock{gap:12px;padding:10px 17px;height:62px;font-size:23px}
+i,canvas{display:block;image-rendering:pixelated}
+canvas{width:100%}
+i{width:30px}
+.clock i{width:36px}
+.menu{position:absolute;top:10%;width:100%;text-align:center;pointer-events:none}
+h1 img{display:block;width:min(52vw,87vh,960px);margin:auto}
+nav{justify-content:center;gap:clamp(10px,1.4vw,26px);margin-top:3vh}
+nav button{pointer-events:auto;gap:10px;height:clamp(60px,8.3vh,84px);width:clamp(145px,12.3vw,210px);font-size:clamp(22px,1.8vw,32px);text-shadow:0 2px #fff2b6;-webkit-text-stroke:.55px}
+nav i{width:1.52em}
+#farmer{position:absolute;left:51%;top:90%;transform:translate(-50%,-100%);border:none;background:none;box-shadow:none;transition:left .6s linear,top .6s linear}
+#farmer:before{content:"";position:absolute;bottom:-4%;width:94%;height:14%;background:#6b431e66;border-radius:50%;z-index:-1}
+#farmer>i{width:clamp(52px,9.5vh,110px);animation:breathe 1.8s steps(2) infinite;transform-origin:bottom}
+#farmer.walk>i{animation:walk .24s steps(2) infinite}
+#farmer span{position:absolute;bottom:108%;padding:6px 8px;background:#fff8dd;border:3px solid #462117;border-radius:8px;animation:float 2s steps(6) infinite}
+#farmer span:after{content:"";position:absolute;width:8px;height:8px;bottom:-7px;left:36%;background:#fff8dd;border:solid #462117;border-width:0 3px 3px 0;transform:rotate(45deg)}
+#farmer span i{width:20px}
+@keyframes breathe{50%{transform:scaleY(.97)}}
+@keyframes float{50%{translate:0 -5px}}
+@keyframes walk{50%{transform:translateY(-6px) rotate(6deg)}}
+dialog.panel{width:min(92vw,520px);padding:28px 32px 36px;background:#ffe1a0;color:#512812;border-width:4px;max-height:88dvh}
+dialog::backdrop{background:#10233883}
+form{float:right}
+form button{font-size:32px;width:40px;height:40px}
+h2{margin:0 0 20px;gap:12px;font:30px Pixel}
+h2 i{width:40px}
+article{border-top:3px dashed #d48a42;padding-top:18px;font:17px/1.8 system-ui,Pixel,sans-serif}
+h3{margin:0;font:24px Pixel}
+p{margin:12px 0}
+a{display:block;color:#864011;text-underline-offset:4px;font-weight:bold}
+@media(max-aspect-ratio: 6/5){
+.land{width:135%;left:-20%}
+.menu{top:14%}
+h1 img{width:72vw}
+nav{gap:10px}
+nav button{width:22vw;font-size:2.9vw;gap:5px}
+}
+@media(max-aspect-ratio: 4/5){
+.land{width:100%;left:0}
+.menu{top:15%}
+h1 img{width:93vw}
+nav{display:grid;grid-template-columns:repeat(2, min(38vw,180px));gap:14px;margin-top:3vh}
+nav button{font-size:clamp(19px,5vw,26px);width:100%;height:clamp(48px,7vh,70px);gap:9px}
+}
+@media(max-width:700px),(max-height:560px){
+.clock{font-size:18px;height:44px;gap:7px;padding:6px 12px}
+.clock i,.controls i{width:24px}
+.controls button{width:42px;height:42px}
+.controls{gap:9px}
+dialog.panel{padding:20px}
+}
+@media(max-height:560px) and (orientation:landscape){
+header{padding:9px}
+.menu{top:9%}
+h1 img{width:min(45vw,85vh)}
+nav button{width:20vw;max-width:135px;height:46px;font-size:17px;gap:4px}
+#farmer>i{width:12vh}
+#farmer span{padding:3px}
+#farmer span i{width:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none}
